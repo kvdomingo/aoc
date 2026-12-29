@@ -15,7 +15,7 @@ tasks:
       Run the tests for the solution.
       Example:
       ```shell
-      task test -- y2026/d01/
+      task test -- y2026/tests/test_d01.py
       ```
     cmd: infisical run -- uv run python -m pytest {{ .CLI_ARGS }}
 
