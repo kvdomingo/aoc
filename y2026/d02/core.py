@@ -12,9 +12,9 @@ puzzle = Puzzle(
 )
 
 
-def load_input(is_test: bool = False) -> str:
+def load_input(part: Literal[1, 2], is_test: bool = False) -> str:
     if is_test:
-        with open(settings.BASE_DIR / "y2026/d02/test.txt") as fh:
+        with open(settings.BASE_DIR / f"y2026/d02/test_part{part:02}.txt") as fh:
             return fh.read().strip()
 
     return puzzle.input_data
@@ -56,4 +56,14 @@ def part1(data: str):
 
 
 def part2(data: str):
-    pass
+    program = cast(
+        list[WaypointKey],
+        list(data.split("\n")[0].upper()),
+    )
+    opt_program: list[WaypointKey] = []
+    cursor = Waypoint.R
+    total_distance = 0
+
+    # Waypoint maximization
+    for step in program:
+        next_step = Waypoint[step]
