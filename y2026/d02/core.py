@@ -1,4 +1,3 @@
-from enum import IntEnum
 from typing import Literal, cast
 
 from aocd.models import Puzzle, User
@@ -23,13 +22,16 @@ def load_input(part: Literal[1, 2], is_test: bool = False) -> str:
 type WaypointKey = Literal["R", "O", "Y", "G", "B", "V"]
 
 
-class Waypoint(IntEnum):
-    R = 0
-    O = 1
-    Y = 2
-    G = 3
-    B = 4
-    V = 5
+WAYPOINT_MAP = {
+    "R": 0,
+    "O": 1,
+    "Y": 2,
+    "G": 3,
+    "B": 4,
+    "V": 5,
+}
+
+REVERSE_WAYPOINT_MAP = {v: k for k, v in WAYPOINT_MAP.items()}
 
 
 def part1(data: str):
@@ -37,10 +39,10 @@ def part1(data: str):
         list[WaypointKey],
         list(data.split("\n")[0].upper()),
     )
-    cursor = Waypoint.R
+    cursor = WAYPOINT_MAP["R"]
     total_distance = 0
     for step in program:
-        next_step = Waypoint[step]
+        next_step = WAYPOINT_MAP[step]
 
         if cursor > next_step:
             total_distance += next_step + 6 - cursor
@@ -61,9 +63,14 @@ def part2(data: str):
         list(data.split("\n")[0].upper()),
     )
     opt_program: list[WaypointKey] = []
-    cursor = Waypoint.R
-    total_distance = 0
+    current_waypoint = WAYPOINT_MAP["R"]
 
-    # Waypoint maximization
-    for step in program:
-        next_step = Waypoint[step]
+    for _ in range(len(WAYPOINT_MAP)):
+        current_waypoint_count = program.count(REVERSE_WAYPOINT_MAP[current_waypoint])
+        opt_program.extend(
+            [REVERSE_WAYPOINT_MAP[current_waypoint]] * current_waypoint_count
+        )
+        current_waypoint = (current_waypoint - 1) % len(WAYPOINT_MAP)
+
+    out = part1("".join(opt_program))
+    return out

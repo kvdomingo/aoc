@@ -1,5 +1,7 @@
 from .core import load_input, part1, part2
 
-data = load_input()
-part1(data)
-part2(data)
+data1 = load_input(part=1)
+part1(data1)
+
+data2 = load_input(part=2)
+part2(data2)
